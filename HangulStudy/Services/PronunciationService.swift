@@ -34,7 +34,11 @@ final class PronunciationService: NSObject, ObservableObject {
     private let audioEngine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
-    private var recognizedText = ""
+    /// Văn bản nhận diện được đến lúc này — cập nhật trực tiếp khi đang ghi để UI hiện chữ ngay.
+    @Published private(set) var recognizedText = ""
+    /// Các đoạn đã chốt. Từ iOS 18, sau một khoảng ngừng nói, kết quả tạm thời bắt đầu lại từ đầu
+    /// thay vì cộng dồn — nên phải tự ghép các đoạn để không mất phần đầu của đoạn nói dài.
+    private var committedText = ""
     private var recordingStartedAt: Date?
     private var lastLoudAt: Date?
     private var hasDetectedSpeech = false
@@ -74,6 +78,7 @@ final class PronunciationService: NSObject, ObservableObject {
         task?.cancel()
         task = nil
         recognizedText = ""
+        committedText = ""
         hasDetectedSpeech = false
         lastLoudAt = nil
         recordingStartedAt = Date()
@@ -81,7 +86,13 @@ final class PronunciationService: NSObject, ObservableObject {
 
         do {
             let audioSession = AVAudioSession.sharedInstance()
-            try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
+            if stopOnSilence {
+                try audioSession.setCategory(.record, mode: .measurement, options: .duckOthers)
+            } else {
+                // Ghi đoạn dài (Ghi âm & dịch): để app khác (nhạc, podcast…) vẫn phát ra loa ngoài
+                // và micro thu lại tiếng đó. Không dùng mode `.voiceChat` vì nó khử tiếng loa.
+                try audioSession.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .defaultToSpeaker])
+            }
             try audioSession.setActive(true, options: .notifyOthersOnDeactivation)
         } catch {
             return
@@ -90,9 +101,10 @@ final class PronunciationService: NSObject, ObservableObject {
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         request.requiresOnDeviceRecognition = isOnDeviceRecognitionAvailable
-        // Câu/từ ngắn, rời rạc (tên chữ cái, từ đơn) thay vì văn bản tự do dài — giúp nhận diện
-        // chính xác hơn cho đúng kiểu nội dung app này cần.
-        request.taskHint = .confirmation
+        // Chấm phát âm: câu/từ ngắn, rời rạc → `.confirmation` nhận diện chính xác hơn.
+        // Không tự dừng khi im lặng = ghi đoạn dài tự do → `.dictation` kèm dấu câu (dịch tốt hơn).
+        request.taskHint = stopOnSilence ? .confirmation : .dictation
+        request.addsPunctuation = !stopOnSilence
         self.request = request
 
         let inputNode = audioEngine.inputNode
@@ -118,7 +130,11 @@ final class PronunciationService: NSObject, ObservableObject {
         isRecording = true
         task = recognizer.recognitionTask(with: request) { [weak self] result, _ in
             guard let self, let result else { return }
-            self.recognizedText = result.bestTranscription.formattedString
+            let segment = result.bestTranscription.formattedString
+            self.recognizedText = [self.committedText, segment].filter { !$0.isEmpty }.joined(separator: " ")
+            // ponytail: coi metadata là dấu hiệu hết một đoạn (hành vi iOS 18); nếu bản iOS sau
+            // vừa gửi metadata vừa cộng dồn thì sẽ lặp chữ — khi đó so tiền tố thay vì dựa metadata.
+            if result.speechRecognitionMetadata != nil { self.committedText = self.recognizedText }
         }
     }
 

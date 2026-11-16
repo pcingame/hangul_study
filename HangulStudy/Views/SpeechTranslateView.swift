@@ -11,7 +11,6 @@ struct SpeechTranslateView: View {
     @State private var korean = ""
     @State private var translated = ""
     @State private var failed = false
-    @State private var holding = false
     @State private var config: TranslationSession.Configuration?
 
     var body: some View {
@@ -26,42 +25,39 @@ struct SpeechTranslateView: View {
                 AudioLevelMeter(level: speech.audioLevel)
             }
 
-            // Giữ để ghi, thả tay để dừng & dịch (Button không bắt được lúc thả nên dùng DragGesture).
-            Label(speech.isRecording ? L.releaseToTranslate(language) : L.holdToRecord(language),
-                  systemImage: speech.isRecording ? "waveform.circle.fill" : "mic.circle.fill")
-                .font(.title3)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
-                .background(speech.isRecording ? Color.red : Color.accentColor, in: Capsule())
-                .foregroundStyle(.white)
-                .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { _ in
-                            guard !holding else { return }
-                            holding = true
-                            start()
-                        }
-                        .onEnded { _ in
-                            holding = false
-                            if speech.isRecording { finish(speech.stopRecording()) }
-                        }
-                )
-
-            if !korean.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(L.youSaid(language)).font(.caption).foregroundStyle(.secondary)
-                    Text(korean).font(.title2)
-                    if !translated.isEmpty {
-                        Divider()
-                        Text(L.translation(language)).font(.caption).foregroundStyle(.secondary)
-                        Text(translated).font(.title2)
-                    } else if failed {
-                        Text(L.translationFailed(language)).foregroundStyle(.secondary)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+            // Chạm để bắt đầu, chạm lần nữa để dừng & dịch — ghi đoạn dài không phải giữ tay.
+            Button {
+                if speech.isRecording { finish(speech.stopRecording()) } else { start() }
+            } label: {
+                Label(speech.isRecording ? L.stopToTranslate(language) : L.tapToRecord(language),
+                      systemImage: speech.isRecording ? "stop.circle.fill" : "mic.circle.fill")
+                    .font(.title3)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .background(speech.isRecording ? Color.red : Color.accentColor, in: Capsule())
+                    .foregroundStyle(.white)
             }
-            Spacer()
+
+            // Đang ghi thì hiện chữ nhận diện trực tiếp; đoạn dài thì cuộn được.
+            let shown = speech.isRecording ? speech.recognizedText : korean
+            if !shown.isEmpty {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L.youSaid(language)).font(.caption).foregroundStyle(.secondary)
+                        Text(shown).font(.title3)
+                        if !translated.isEmpty {
+                            Divider()
+                            Text(L.translation(language)).font(.caption).foregroundStyle(.secondary)
+                            Text(translated).font(.title3)
+                        } else if failed {
+                            Text(L.translationFailed(language)).foregroundStyle(.secondary)
+                        }
+                    }
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            Spacer(minLength: 0)
         }
         .padding()
         .navigationTitle(L.speechTranslateTitle(language))
@@ -78,7 +74,7 @@ struct SpeechTranslateView: View {
 
     private func start() {
         Task {
-            guard await speech.requestAuthorization(), holding else { return }
+            guard await speech.requestAuthorization() else { return }
             korean = ""; translated = ""; failed = false
             speech.startRecording(maxDuration: 300, stopOnSilence: false, onAutoStop: finish)
         }
