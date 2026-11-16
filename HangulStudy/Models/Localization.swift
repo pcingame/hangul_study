@@ -246,7 +246,6 @@ enum L {
 
     // Ghi âm & dịch
     static let speechTranslateTitle = Bilingual(vi: "Ghi âm & dịch", en: "Record & translate")
-    static let speechTranslateSubtitle = Bilingual(vi: "Nói cả đoạn tiếng Hàn, dịch ngay", en: "Speak Korean at length, get a translation")
     static let tapToRecord = Bilingual(vi: "Chạm để ghi âm", en: "Tap to record")
     static let stopToTranslate = Bilingual(vi: "Dừng & dịch", en: "Stop & translate")
     static let translation = Bilingual(vi: "Bản dịch", en: "Translation")

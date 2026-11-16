@@ -72,6 +72,12 @@ struct LearnView: View {
                 LetterDetailView(letter: letter, language: language)
             }
             .toolbar {
+                if #available(iOS 18.0, *) {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        NavigationLink { SpeechTranslateView(language: language) } label: { Image(systemName: "mic") }
+                            .accessibilityLabel(L.speechTranslateTitle(language))
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel(L.settingsTab(language))
