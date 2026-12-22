@@ -181,7 +181,7 @@ final class PronunciationService: NSObject, ObservableObject {
         guard let recognizer else { return finishRecording() }
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
-        request.requiresOnDeviceRecognition = isOnDeviceRecognitionAvailable
+        request.requiresOnDeviceRecognition = true
         // Chấm phát âm: câu/từ ngắn, rời rạc → `.confirmation` nhận diện chính xác hơn.
         // Không tự dừng khi im lặng = ghi đoạn dài tự do → `.dictation` kèm dấu câu (dịch tốt hơn).
         request.taskHint = stopsOnSilence ? .confirmation : .dictation
