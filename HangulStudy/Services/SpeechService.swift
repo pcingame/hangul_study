@@ -30,6 +30,8 @@ final class SpeechService {
         synthesizer.speak(utterance)
     }
 
+    func stop() { synthesizer.stopSpeaking(at: .immediate) }
+
     /// Đọc chữ cái bằng tên/âm tiết của nó thay vì jamo rời (nghe tự nhiên hơn).
     func speak(_ letter: HangulLetter) {
         speak(letter.spoken)

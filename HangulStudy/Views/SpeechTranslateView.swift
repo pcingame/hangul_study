@@ -11,6 +11,7 @@ struct SpeechTranslateView: View {
     @State private var korean = ""
     @State private var translated = ""
     @State private var failed = false
+    @State private var recordID: UUID?
     @State private var config: TranslationSession.Configuration?
 
     var body: some View {
@@ -62,9 +63,14 @@ struct SpeechTranslateView: View {
         .padding()
         .navigationTitle(L.speechTranslateTitle(language))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            NavigationLink { TranslationHistoryView(language: language) } label: { Image(systemName: "clock.arrow.circlepath") }
+                .accessibilityLabel(L.historyTitle(language))
+        }
         .translationTask(config) { session in
             do {
                 translated = try await session.translate(korean).targetText
+                TranslationHistory.shared.setTranslation(translated, for: recordID)
             } catch {
                 failed = true
             }
@@ -91,6 +97,7 @@ struct SpeechTranslateView: View {
     private func finish(_ text: String) {
         korean = text
         guard !text.isEmpty else { return }
+        recordID = TranslationHistory.shared.add(korean: text)
         failed = false
         if config == nil {
             config = .init(source: .init(identifier: "ko"),

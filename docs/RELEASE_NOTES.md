@@ -2,6 +2,15 @@
 
 Bản đang chuẩn bị: **1.3 (build 5)**. Build 5 gồm cả phần dịch bằng giọng nói (đã có ở build 4) lẫn giáo trình Seoul; build number tăng lên 5 để không trùng build 4 (nếu build 4 đã từng upload). IPA đã export tại `build/ipa/HangulStudy.ipa` (không nằm trong git).
 
+## Chưa phát hành — Luyện tập hằng ngày
+
+- Ôn tập hôm nay (gộp chữ cái + từ đến hạn), chuỗi ngày học, thông báo nhắc hằng ngày.
+- Nói theo câu, nghe chép chính tả, nghe rảnh tay (chạy nền, điều khiển ở màn hình khoá).
+- Lịch sử "Ghi âm & dịch"; ghi đoạn dài bằng SpeechAnalyzer trên iOS 26+.
+- Widget "Từ vựng mỗi ngày" (target mới `HangulStudyWidget`, bundle ID `com.koreastudy.HangulStudy.Widget`).
+
+**Trước khi nộp:** tăng version/build ở cả ba target cho khớp nhau. Thay đổi quyền: thêm thông báo (chỉ hỏi khi bật nhắc học) và `UIBackgroundModes: audio`; nên giải thích trong App Review Notes rằng quyền này dùng cho "Nghe rảnh tay".
+
 ## 1.3 (build 5) — Giáo trình Seoul + dịch bằng giọng nói
 
 ### Nội dung "What's New" cho App Store

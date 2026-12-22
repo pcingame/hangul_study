@@ -59,6 +59,7 @@ final class ProgressStore: ObservableObject {
         entry.nextReview = now.addingTimeInterval(Self.intervalDays[entry.box] * 86_400)
         entries[key] = entry
         save()
+        StudyStreak.recordToday(defaults)
     }
 
     /// Đã từng ôn và tới hạn ôn lại (khác `dueLetters`: mục chưa gặp không tính là tới hạn).

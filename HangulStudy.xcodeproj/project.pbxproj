@@ -6,7 +6,18 @@
 	objectVersion = 71;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CC0000000000000000000010 /* HangulStudyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000002 /* HangulStudyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		CC000000000000000000000A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC0000000000000000000006;
+			remoteInfo = HangulStudyWidget;
+		};
 		BB0000000000000000000000A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AA0000000000000000000000A /* Project object */;
@@ -16,14 +27,42 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		CC0000000000000000000011 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CC0000000000000000000010 /* HangulStudyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		AA00000000000000000000002 /* HangulStudy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HangulStudy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB00000000000000000000002 /* HangulStudyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HangulStudyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0000000000000000000002 /* HangulStudyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HangulStudyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0000000000000000000012 /* Config */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Config; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CC0000000000000000000013 /* Exceptions for "HangulStudy" folder in "HangulStudyWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/StudyContent.swift,
+				Resources/vocabulary.json,
+			);
+			target = CC0000000000000000000006 /* HangulStudyWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AA00000000000000000000001 /* HangulStudy */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = HangulStudy; sourceTree = "<group>"; };
+		AA00000000000000000000001 /* HangulStudy */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (CC0000000000000000000013 /* Exceptions for "HangulStudy" folder in "HangulStudyWidget" target */, ); explicitFileTypes = {}; explicitFolders = (); path = HangulStudy; sourceTree = "<group>"; };
 		BB00000000000000000000001 /* HangulStudyTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = HangulStudyTests; sourceTree = "<group>"; };
+		CC0000000000000000000001 /* HangulStudyWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = HangulStudyWidget; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +80,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC0000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +95,8 @@
 			children = (
 				AA00000000000000000000001 /* HangulStudy */,
 				BB00000000000000000000001 /* HangulStudyTests */,
+				CC0000000000000000000001 /* HangulStudyWidget */,
+				CC0000000000000000000012 /* Config */,
 				AA00000000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -58,6 +106,7 @@
 			children = (
 				AA00000000000000000000002 /* HangulStudy.app */,
 				BB00000000000000000000002 /* HangulStudyTests.xctest */,
+				CC0000000000000000000002 /* HangulStudyWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,10 +121,12 @@
 				AA00000000000000000000008 /* Sources */,
 				AA00000000000000000000003 /* Frameworks */,
 				AA00000000000000000000009 /* Resources */,
+				CC0000000000000000000011 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CC000000000000000000000B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				AA00000000000000000000001 /* HangulStudy */,
@@ -106,6 +157,26 @@
 			productReference = BB00000000000000000000002 /* HangulStudyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		CC0000000000000000000006 /* HangulStudyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC0000000000000000000007 /* Build configuration list for PBXNativeTarget "HangulStudyWidget" */;
+			buildPhases = (
+				CC0000000000000000000003 /* Sources */,
+				CC0000000000000000000004 /* Frameworks */,
+				CC0000000000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CC0000000000000000000001 /* HangulStudyWidget */,
+			);
+			name = HangulStudyWidget;
+			productName = HangulStudyWidget;
+			productReference = CC0000000000000000000002 /* HangulStudyWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -122,6 +193,9 @@
 					BB00000000000000000000006 = {
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = AA00000000000000000000006;
+					};
+					CC0000000000000000000006 = {
+						CreatedOnToolsVersion = 26.6;
 					};
 				};
 			};
@@ -141,6 +215,7 @@
 			targets = (
 				AA00000000000000000000006 /* HangulStudy */,
 				BB00000000000000000000006 /* HangulStudyTests */,
+				CC0000000000000000000006 /* HangulStudyWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -154,6 +229,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BB00000000000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC0000000000000000000005 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -177,6 +259,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC0000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -184,6 +273,11 @@
 			isa = PBXTargetDependency;
 			target = AA00000000000000000000006 /* HangulStudy */;
 			targetProxy = BB0000000000000000000000A /* PBXContainerItemProxy */;
+		};
+		CC000000000000000000000B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CC0000000000000000000006 /* HangulStudyWidget */;
+			targetProxy = CC000000000000000000000A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -316,6 +410,7 @@
 				DEVELOPMENT_TEAM = P3MPHWPJ62;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HangulStudy-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Ứng dụng cần dùng micro để ghi âm bạn phát âm tiếng Hàn và chấm điểm.";
@@ -348,6 +443,7 @@
 				DEVELOPMENT_TEAM = P3MPHWPJ62;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HangulStudy-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Ứng dụng cần dùng micro để ghi âm bạn phát âm tiếng Hàn và chấm điểm.";
@@ -408,6 +504,56 @@
 			};
 			name = Release;
 		};
+		CC0000000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = P3MPHWPJ62;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HangulStudyWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.koreastudy.HangulStudy.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CC0000000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = P3MPHWPJ62;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HangulStudyWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.koreastudy.HangulStudy.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -434,6 +580,15 @@
 			buildConfigurations = (
 				BB00000000000000000000008 /* Debug */,
 				BB00000000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CC0000000000000000000007 /* Build configuration list for PBXNativeTarget "HangulStudyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC0000000000000000000008 /* Debug */,
+				CC0000000000000000000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

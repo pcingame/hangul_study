@@ -18,6 +18,17 @@ enum PronunciationScorer {
         return Int((max(similarity, 0) * 100).rounded())
     }
 
+    /// Vị trí (theo `Character`) các âm tiết của `expected` không khớp với phần nhận diện được,
+    /// để tô lại chỗ sai. Bỏ qua khoảng trắng và dấu câu.
+    static func missedOffsets(recognized: String, expected: String) -> Set<Int> {
+        let kept = expected.enumerated().filter { !$0.element.isWhitespace && !$0.element.isPunctuation }
+        let changes = kept.map { Character($0.element.lowercased()) }.difference(from: Array(normalize(recognized)))
+        return Set(changes.insertions.map { change in
+            guard case .insert(let offset, _, _) = change else { return -1 }
+            return kept[offset].offset
+        })
+    }
+
     private static func normalize(_ text: String) -> String {
         text.trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased()

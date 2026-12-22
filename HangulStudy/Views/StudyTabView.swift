@@ -8,19 +8,20 @@ struct StudyTabView: View {
         case vocabulary, grammar
 
         var title: Bilingual { self == .vocabulary ? L.studyVocabulary : L.studyGrammar }
-        var sections: [Section] { self == .vocabulary ? [.vocabulary, .flashcards, .vocabQuiz] : [.grammar, .exercises] }
+        var sections: [Section] { self == .vocabulary ? [.vocabulary, .flashcards, .vocabQuiz, .practice] : [.grammar, .exercises] }
     }
 
     private enum Section: CaseIterable {
-        case vocabulary, flashcards, vocabQuiz, grammar, exercises
+        case vocabulary, flashcards, vocabQuiz, practice, grammar, exercises
 
-        var topic: Topic { [.vocabulary, .flashcards, .vocabQuiz].contains(self) ? .vocabulary : .grammar }
+        var topic: Topic { [.vocabulary, .flashcards, .vocabQuiz, .practice].contains(self) ? .vocabulary : .grammar }
 
         var title: Bilingual {
             switch self {
             case .vocabulary: return L.studyList
             case .flashcards: return L.studyFlashcards
             case .vocabQuiz: return L.studyVocabQuiz
+            case .practice: return L.studyPractice
             case .grammar: return L.studyLessons
             case .exercises: return L.studyExercises
             }
@@ -91,6 +92,7 @@ struct StudyTabView: View {
                     GrammarExerciseView(language: language, reloadKey: vocabKey,
                                         makeQuestions: { StudyContent.vocabQuiz(from: vocabWords) },
                                         onAnswer: { vocabStore.record(key: $0.sentence, correct: $1) })
+                case .practice: PracticeMenuView(language: language, words: vocabWords)
                 case .grammar: GrammarListView(language: language, unit: unit)
                 case .exercises:
                     GrammarExerciseView(language: language, reloadKey: "\(unit ?? 0)") {

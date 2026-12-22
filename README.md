@@ -25,6 +25,10 @@
 - **Luyện viết** — viết chữ bằng ngón tay hoặc Apple Pencil (PencilKit) theo nét mờ mẫu; nút "Xem cách viết" chạy hoạt hình bút vẽ từng nét đúng thứ tự (dữ liệu nét viết tay cho 24 chữ cơ bản; các chữ còn lại lấy từ đường viền font).
 - **Phát âm** — nghe cách đọc từng chữ (đọc theo tên chữ / âm tiết, không phải jamo rời) và từ ví dụ, bằng giọng `ko-KR` của hệ thống. Cảnh báo nếu máy chưa cài giọng tiếng Hàn.
 - **Tiến độ + lặp lại ngắt quãng** — mỗi lần trả lời quiz được lưu theo phương pháp Leitner; app lên lịch ôn lại các chữ hay sai. Xem số chữ đã thuộc và xóa tiến độ trong Cài đặt.
+- **Ôn tập hôm nay** — gộp chữ cái và từ vựng đến hạn (thiếu thì thêm mục mới), kèm chuỗi ngày học và thông báo nhắc tùy chọn.
+- **Luyện** (tab Từ vựng) — nói theo câu có tô chỗ chưa khớp, nghe chép chính tả, nghe rảnh tay khi khoá màn hình.
+- **Ghi âm & dịch** — nhận diện đoạn nói dài ngay trên máy (SpeechAnalyzer trên iOS 26+), có lịch sử.
+- **Widget** — mỗi ngày một từ, trên màn hình chính và màn hình khoá.
 - **Song ngữ + sáng/tối** — chuyển giao diện Tiếng Việt ⇄ English, và Sáng / Tối / Theo hệ thống.
 
 ## Yêu cầu

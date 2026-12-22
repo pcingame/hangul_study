@@ -7,6 +7,9 @@ struct LearnView: View {
     @State private var showRemainingOnly = false
     @State private var showSettings = false
     @ObservedObject private var progress = ProgressStore.shared
+    @ObservedObject private var vocab = ProgressStore.vocab
+    // Theo dõi để thẻ "hôm nay" cập nhật ngay khi chuỗi ngày đổi.
+    @AppStorage(StudyStreak.countKey) private var streakCount = 0
 
     private let columns = [GridItem(.adaptive(minimum: 76), spacing: 12)]
 
@@ -24,6 +27,7 @@ struct LearnView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    todayCard
                     progressHeader
 
                     Picker(L.learnFilterAll(language), selection: $showRemainingOnly) {
@@ -87,6 +91,37 @@ struct LearnView: View {
                 SettingsView().presentationDragIndicator(.visible)
             }
         }
+    }
+
+    private var todayCard: some View {
+        let due = DailyReview.dueCount(letters: progress, vocab: vocab)
+        let streak = streakCount > 0 ? StudyStreak.current() : 0
+        return NavigationLink {
+            GrammarExerciseView(language: language, reloadKey: "today",
+                                makeQuestions: { DailyReview.questions() },
+                                onAnswer: { DailyReview.record($0, correct: $1) })
+                .navigationTitle(L.todayTitle(language))
+                .navigationBarTitleDisplayMode(.inline)
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L.todayTitle(language)).font(.headline)
+                    Text(due > 0 ? "\(due) \(L.todayDue(language))" : L.todayNew(language))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if streak > 0 {
+                    Label("\(streak)", systemImage: "flame.fill")
+                        .font(.headline.monospacedDigit()).foregroundStyle(.orange)
+                        .accessibilityLabel("\(L.streak(language)): \(streak)")
+                }
+                Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+            .padding()
+            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal)
     }
 
     private var progressHeader: some View {
