@@ -78,7 +78,7 @@ struct SettingsView: View {
                 Section(L.about(language)) {
                     Text(L.aboutText(language))
                         .font(.callout)
-                    LabeledContent("Hangul Study", value: "1.0")
+                    LabeledContent("Hangul Study", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 }
             }
             .navigationTitle(L.settingsTitle(language))
