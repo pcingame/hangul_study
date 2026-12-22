@@ -456,7 +456,7 @@ struct QuizView: View {
     /// câu trả lời ngay (không cần nút Kiểm tra riêng).
     private func togglePronunciationRecording(_ question: QuizQuestion) {
         if pronunciation.isRecording {
-            finishPronunciationRecording(question, recognized: pronunciation.stopRecording())
+            pronunciation.finishRecording()
         } else {
             recognizedPronunciation = ""
             pronounceResult = nil

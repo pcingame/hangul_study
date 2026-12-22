@@ -34,6 +34,10 @@ final class PronunciationService: NSObject, ObservableObject {
     private let audioEngine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
+    /// Bộ nhận diện đoạn dài của iOS 26; nil thì dùng `request`/`task` ở trên.
+    private var longForm: LongFormSession?
+    /// Khác nil khi bộ nhận diện đoạn dài đã sẵn sàng (gói tiếng Hàn đã tải xong).
+    @Published private(set) var longFormFormat: AVAudioFormat?
     /// Văn bản nhận diện được đến lúc này — cập nhật trực tiếp khi đang ghi để UI hiện chữ ngay.
     @Published private(set) var recognizedText = ""
     /// Các đoạn đã chốt. Từ iOS 18, sau một khoảng ngừng nói, kết quả tạm thời bắt đầu lại từ đầu
@@ -42,13 +46,32 @@ final class PronunciationService: NSObject, ObservableObject {
     private var recordingStartedAt: Date?
     private var lastLoudAt: Date?
     private var hasDetectedSpeech = false
-    /// Gọi khi bộ tự-dừng-khi-im-lặng dừng ghi âm thay vì người dùng tự bấm dừng, kèm văn bản
-    /// nhận diện được — để UI vẫn chấm điểm/hiển thị kết quả như khi bấm dừng thủ công.
-    private var onAutoStop: ((String) -> Void)?
+    /// Nhận văn bản cuối cùng của lần ghi (bấm dừng hoặc tự dừng).
+    private var onFinish: ((String) -> Void)?
+    /// Giới hạn thời gian chờ kết quả cuối sau khi đã tắt mic.
+    private var finishTimeout: Task<Void, Never>?
 
     private override init() {
         isOnDeviceRecognitionAvailable = recognizer?.supportsOnDeviceRecognition ?? false
         super.init()
+        let center = NotificationCenter.default
+        // Cắm/rút tai nghe làm engine tự dừng → mở lại mic, ghi tiếp.
+        center.addObserver(forName: .AVAudioEngineConfigurationChange, object: audioEngine, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.resumeAfterRouteChange() }
+        }
+        // Cuộc gọi đến, Siri… chiếm mic → kết thúc và giữ lại phần đã ghi.
+        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            guard type == AVAudioSession.InterruptionType.began.rawValue else { return }
+            MainActor.assumeIsolated { self?.finishRecording() }
+        }
+    }
+
+    /// Chuẩn bị bộ nhận diện đoạn dài (lần đầu phải tải gói tiếng Hàn). Trong lúc chưa xong vẫn ghi
+    /// được bằng bộ cũ.
+    func prepareLongForm() async {
+        guard #available(iOS 26.0, *), longFormFormat == nil else { return }
+        longFormFormat = await LongFormTranscriber.prepare()
     }
 
     /// Xin quyền micro + nhận diện giọng nói (chỉ hỏi lần đầu, hệ thống tự nhớ lựa chọn sau đó).
@@ -68,21 +91,21 @@ final class PronunciationService: NSObject, ObservableObject {
     }
 
     /// Bắt đầu ghi âm + nhận diện trực tiếp; tự động dừng sau khoảng lặng hoặc quá thời lượng tối đa.
-    /// - Parameter onAutoStop: gọi (kèm văn bản nhận diện được) nếu ghi âm tự dừng — không gọi nếu
-    ///   người dùng tự bấm dừng bằng `stopRecording()`.
-    func startRecording(maxDuration: TimeInterval = defaultMaximumRecordingDuration, stopOnSilence: Bool = true, onAutoStop: ((String) -> Void)? = nil) {
-        guard !isRecording, let recognizer, recognizer.isAvailable else { return }
+    /// - Parameter onFinish: gọi kèm văn bản nhận diện được khi ghi âm kết thúc, dù tự dừng hay
+    ///   qua `finishRecording()` — không gọi nếu bị huỷ bằng `stopRecording()`.
+    func startRecording(maxDuration: TimeInterval = defaultMaximumRecordingDuration, stopOnSilence: Bool = true, onFinish: ((String) -> Void)? = nil) {
+        let longFormFormat = stopOnSilence ? nil : self.longFormFormat
+        guard !isRecording, longFormFormat != nil || recognizer?.isAvailable == true else { return }
         maximumRecordingDuration = maxDuration
         stopsOnSilence = stopOnSilence
 
-        task?.cancel()
-        task = nil
+        stopRecording() // bỏ lần ghi trước nếu còn đang chờ kết quả cuối
         recognizedText = ""
         committedText = ""
         hasDetectedSpeech = false
         lastLoudAt = nil
         recordingStartedAt = Date()
-        self.onAutoStop = onAutoStop
+        self.onFinish = onFinish
 
         do {
             let audioSession = AVAudioSession.sharedInstance()
@@ -98,20 +121,35 @@ final class PronunciationService: NSObject, ObservableObject {
             return
         }
 
-        let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = true
-        request.requiresOnDeviceRecognition = isOnDeviceRecognitionAvailable
-        // Chấm phát âm: câu/từ ngắn, rời rạc → `.confirmation` nhận diện chính xác hơn.
-        // Không tự dừng khi im lặng = ghi đoạn dài tự do → `.dictation` kèm dấu câu (dịch tốt hơn).
-        request.taskHint = stopOnSilence ? .confirmation : .dictation
-        request.addsPunctuation = !stopOnSilence
-        self.request = request
+        guard startMic() else { return }
+        isRecording = true
+        if #available(iOS 26.0, *), let longFormFormat {
+            longForm = LongFormTranscriber(analyzerFormat: longFormFormat) { [weak self] text in
+                self?.recognizedText = text
+            } onEnd: { [weak self] in
+                guard let self else { return }
+                if self.isRecording {
+                    // Bộ mới lỗi giữa chừng: giữ phần đã có, ghi tiếp bằng bộ cũ.
+                    self.longForm = nil
+                    self.committedText = self.recognizedText
+                    self.startTask()
+                } else {
+                    self.deliver()
+                }
+            }
+        } else {
+            startTask()
+        }
+    }
 
+    private func startMic() -> Bool {
         let inputNode = audioEngine.inputNode
         let recordingFormat = inputNode.outputFormat(forBus: 0)
         inputNode.removeTap(onBus: 0)
+        // Chưa có đầu vào hợp lệ thì định dạng là 0 Hz, `installTap` sẽ làm crash app.
+        guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else { return false }
         inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
-            self?.request?.append(buffer)
+            if let longForm = self?.longForm { longForm.append(buffer) } else { self?.request?.append(buffer) }
             let level = Self.level(from: buffer)
             Task { @MainActor [weak self] in
                 self?.handle(level: level)
@@ -121,40 +159,93 @@ final class PronunciationService: NSObject, ObservableObject {
         do {
             audioEngine.prepare()
             try audioEngine.start()
+            return true
         } catch {
             inputNode.removeTap(onBus: 0)
-            self.request = nil
-            return
-        }
-
-        isRecording = true
-        task = recognizer.recognitionTask(with: request) { [weak self] result, _ in
-            guard let self, let result else { return }
-            let segment = result.bestTranscription.formattedString
-            self.recognizedText = [self.committedText, segment].filter { !$0.isEmpty }.joined(separator: " ")
-            // ponytail: coi metadata là dấu hiệu hết một đoạn (hành vi iOS 18); nếu bản iOS sau
-            // vừa gửi metadata vừa cộng dồn thì sẽ lặp chữ — khi đó so tiền tố thay vì dựa metadata.
-            if result.speechRecognitionMetadata != nil { self.committedText = self.recognizedText }
+            return false
         }
     }
 
-    /// Dừng ghi âm, trả về văn bản nhận diện được (tích luỹ từ kết quả tạm thời tốt nhất).
-    @discardableResult
-    func stopRecording() -> String {
-        guard isRecording else { return recognizedText }
+    private func resumeAfterRouteChange() {
+        guard isRecording, !audioEngine.isRunning else { return }
+        guard startMic() else { return finishRecording() }
+        if longForm == nil {
+            // Một request của bộ cũ chỉ nhận một định dạng âm thanh → mở lượt mới.
+            committedText = recognizedText
+            task?.cancel()
+            startTask()
+        }
+    }
+
+    private func startTask() {
+        guard let recognizer else { return finishRecording() }
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.requiresOnDeviceRecognition = isOnDeviceRecognitionAvailable
+        // Chấm phát âm: câu/từ ngắn, rời rạc → `.confirmation` nhận diện chính xác hơn.
+        // Không tự dừng khi im lặng = ghi đoạn dài tự do → `.dictation` kèm dấu câu (dịch tốt hơn).
+        request.taskHint = stopsOnSilence ? .confirmation : .dictation
+        request.addsPunctuation = !stopsOnSilence
+        self.request = request
+        let startedAt = Date()
+        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            guard let self, self.request === request else { return }
+            if let result {
+                let segment = result.bestTranscription.formattedString
+                self.recognizedText = [self.committedText, segment].filter { !$0.isEmpty }.joined(separator: " ")
+                // ponytail: coi metadata là dấu hiệu hết một đoạn (hành vi iOS 18); nếu bản iOS sau
+                // vừa gửi metadata vừa cộng dồn thì sẽ lặp chữ — khi đó so tiền tố thay vì dựa metadata.
+                if result.speechRecognitionMetadata != nil { self.committedText = self.recognizedText }
+            }
+            guard error != nil || result?.isFinal == true else { return }
+            // Bộ nhận diện có thể tự kết thúc (im lặng lâu, lỗi "không nghe thấy gì") trong khi mic
+            // vẫn mở — ghi đoạn dài thì mở lượt mới, không thì phần nói sau đó bị mất.
+            self.committedText = self.recognizedText
+            if self.isRecording, !self.stopsOnSilence, Date().timeIntervalSince(startedAt) > 1 {
+                self.startTask()
+            } else {
+                self.deliver() // lỗi ngay trong 1 giây đầu thì dừng, tránh lặp vô hạn
+            }
+        }
+    }
+
+    /// Dừng mic rồi chờ bộ nhận diện xử lý nốt phần âm thanh cuối trước khi gọi `onFinish`.
+    func finishRecording() {
+        guard isRecording else { return }
+        stopMic()
+        let timeout: Duration = longForm == nil ? .seconds(1.5) : .seconds(5)
+        finishTimeout = Task { [weak self] in
+            try? await Task.sleep(for: timeout)
+            if !Task.isCancelled { self?.deliver() }
+        }
+    }
+
+    /// Huỷ ngay, không trả kết quả (rời màn hình).
+    func stopRecording() {
+        finishTimeout?.cancel()
+        onFinish = nil
+        if isRecording { stopMic() }
+        task?.cancel()
+        task = nil
+        request = nil
+        longForm?.cancel()
+        longForm = nil
+    }
+
+    private func stopMic() {
         isRecording = false
         audioLevel = 0
-        onAutoStop = nil
-
         audioEngine.stop()
         audioEngine.inputNode.removeTap(onBus: 0)
         request?.endAudio()
-        request = nil
-        task?.cancel()
-        task = nil
+        longForm?.finish()
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
 
-        return recognizedText
+    private func deliver() {
+        let handler = onFinish
+        stopRecording()
+        handler?(recognizedText)
     }
 
     /// Cập nhật mức âm lượng cho UI và kiểm tra điều kiện tự dừng — chạy trên main actor mỗi lần
@@ -170,18 +261,12 @@ final class PronunciationService: NSObject, ObservableObject {
         }
 
         if stopsOnSilence, hasDetectedSpeech, let lastLoudAt, now.timeIntervalSince(lastLoudAt) >= Self.autoStopSilenceDuration {
-            autoStop()
+            finishRecording()
             return
         }
         if let recordingStartedAt, now.timeIntervalSince(recordingStartedAt) >= maximumRecordingDuration {
-            autoStop()
+            finishRecording()
         }
-    }
-
-    private func autoStop() {
-        let handler = onAutoStop
-        let text = stopRecording()
-        handler?(text)
     }
 
     /// Biên độ trung bình (RMS) của buffer, chuẩn hoá về 0…1 và khuếch đại nhẹ để mức nói chuyện

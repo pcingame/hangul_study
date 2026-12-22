@@ -206,7 +206,7 @@ struct LetterDetailView: View {
     /// với nội dung đang chọn (`pronunciationTarget`) để chấm điểm.
     private func togglePronunciationRecording() {
         if pronunciation.isRecording {
-            finishPronunciationRecording(pronunciation.stopRecording())
+            pronunciation.finishRecording()
         } else {
             recognizedPronunciation = ""
             pronunciationResult = nil

@@ -15,7 +15,7 @@ struct SpeechTranslateView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            if !speech.isOnDeviceRecognitionAvailable {
+            if !speech.isOnDeviceRecognitionAvailable && speech.longFormFormat == nil {
                 Text(L.pronunciationOnDeviceUnavailable(language)).foregroundStyle(.secondary)
             } else if speech.authorizationStatus == .denied {
                 Text(L.pronunciationPermissionDenied(language)).foregroundStyle(.secondary)
@@ -27,7 +27,7 @@ struct SpeechTranslateView: View {
 
             // Chạm để bắt đầu, chạm lần nữa để dừng & dịch — ghi đoạn dài không phải giữ tay.
             Button {
-                if speech.isRecording { finish(speech.stopRecording()) } else { start() }
+                if speech.isRecording { speech.finishRecording() } else { start() }
             } label: {
                 Label(speech.isRecording ? L.stopToTranslate(language) : L.tapToRecord(language),
                       systemImage: speech.isRecording ? "stop.circle.fill" : "mic.circle.fill")
@@ -39,7 +39,7 @@ struct SpeechTranslateView: View {
             }
 
             // Đang ghi thì hiện chữ nhận diện trực tiếp; đoạn dài thì cuộn được.
-            let shown = speech.isRecording ? speech.recognizedText : korean
+            let shown = speech.isRecording || korean.isEmpty ? speech.recognizedText : korean
             if !shown.isEmpty {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 6) {
@@ -69,14 +69,22 @@ struct SpeechTranslateView: View {
                 failed = true
             }
         }
-        .onDisappear { speech.stopRecording() }
+        .task { await speech.prepareLongForm() }
+        // Màn hình tự khoá giữa chừng sẽ làm ngắt ghi âm.
+        .onChange(of: speech.isRecording) { _, recording in
+            UIApplication.shared.isIdleTimerDisabled = recording
+        }
+        .onDisappear {
+            speech.stopRecording()
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
     }
 
     private func start() {
         Task {
             guard await speech.requestAuthorization() else { return }
             korean = ""; translated = ""; failed = false
-            speech.startRecording(maxDuration: 300, stopOnSilence: false, onAutoStop: finish)
+            speech.startRecording(maxDuration: 300, stopOnSilence: false, onFinish: finish)
         }
     }
 
