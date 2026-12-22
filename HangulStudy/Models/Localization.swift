@@ -290,4 +290,15 @@ enum L {
     static let copy = Bilingual(vi: "Sao chép", en: "Copy")
     static let historyTitle = Bilingual(vi: "Lịch sử dịch", en: "Translation history")
     static let historyEmpty = Bilingual(vi: "Chưa có bản ghi nào", en: "No recordings yet")
+
+    // Chụp ảnh tra bài
+    static let photoTitle = Bilingual(vi: "Chụp ảnh tra bài", en: "Look up from photo")
+    static let photoIntro = Bilingual(vi: "Chụp trang sách hoặc đề bài, rồi chạm vào câu để xem bản dịch, từ vựng và ngữ pháp.", en: "Take a photo of a page or exercise, then tap a sentence to see its translation, words and grammar.")
+    static let photoScan = Bilingual(vi: "Chụp ảnh", en: "Take photo")
+    static let photoPick = Bilingual(vi: "Chọn từ thư viện", en: "Choose from library")
+    static let photoPrivacy = Bilingual(vi: "Ảnh được xử lý ngay trên máy và không được lưu lại. Chữ in rõ nhận tốt hơn chữ viết tay.", en: "Photos are processed on your device and not saved. Clear print works better than handwriting.")
+    static let photoNoText = Bilingual(vi: "Không tìm thấy chữ Hàn trong ảnh. Thử chụp gần và rõ hơn.", en: "No Korean text found. Try a closer, clearer photo.")
+    static let photoWholePage = Bilingual(vi: "Cả trang", en: "Whole page")
+    static let photoNoMatch = Bilingual(vi: "Không có từ nào trong giáo trình khớp với câu này.", en: "No course words match this sentence.")
+    static let photoTranslationNeedsUpdate = Bilingual(vi: "Bản dịch cần iOS 18 trở lên.", en: "Translation needs iOS 18 or later.")
 }

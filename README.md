@@ -28,6 +28,7 @@
 - **Ôn tập hôm nay** — gộp chữ cái và từ vựng đến hạn (thiếu thì thêm mục mới), kèm chuỗi ngày học và thông báo nhắc tùy chọn.
 - **Luyện** (tab Từ vựng) — nói theo câu có tô chỗ chưa khớp, nghe chép chính tả, nghe rảnh tay khi khoá màn hình.
 - **Ghi âm & dịch** — nhận diện đoạn nói dài ngay trên máy (SpeechAnalyzer trên iOS 26+), có lịch sử.
+- **Chụp ảnh tra bài** — đọc chữ Hàn trong ảnh ngay trên máy, tra từ vựng (kể cả từ đã chia), ngữ pháp và bản dịch.
 - **Widget** — mỗi ngày một từ, trên màn hình chính và màn hình khoá.
 - **Song ngữ + sáng/tối** — chuyển giao diện Tiếng Việt ⇄ English, và Sáng / Tối / Theo hệ thống.
 

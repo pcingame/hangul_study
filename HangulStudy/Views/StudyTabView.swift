@@ -103,6 +103,10 @@ struct StudyTabView: View {
             .navigationTitle(L.studyTitle(language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink { PhotoLookupView(language: language) } label: { Image(systemName: "camera") }
+                        .accessibilityLabel(L.photoTitle(language))
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         if isVocab {
@@ -253,7 +257,7 @@ private struct GrammarListView: View {
     }
 }
 
-private struct GrammarDetailView: View {
+struct GrammarDetailView: View {
     let point: GrammarPoint
 
     var body: some View {

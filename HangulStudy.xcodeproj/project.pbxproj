@@ -413,6 +413,7 @@
 				INFOPLIST_FILE = "Config/HangulStudy-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Ứng dụng dùng camera để chụp trang sách hoặc bài tập và đọc chữ tiếng Hàn ngay trên máy.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Ứng dụng cần dùng micro để ghi âm bạn nói tiếng Hàn, để chấm điểm phát âm và dịch.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Ứng dụng dùng nhận diện giọng nói, xử lý ngay trên máy, để chấm điểm phát âm và dịch lời nói tiếng Hàn.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -446,6 +447,7 @@
 				INFOPLIST_FILE = "Config/HangulStudy-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Hangul Study";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Ứng dụng dùng camera để chụp trang sách hoặc bài tập và đọc chữ tiếng Hàn ngay trên máy.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Ứng dụng cần dùng micro để ghi âm bạn nói tiếng Hàn, để chấm điểm phát âm và dịch.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Ứng dụng dùng nhận diện giọng nói, xử lý ngay trên máy, để chấm điểm phát âm và dịch lời nói tiếng Hàn.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

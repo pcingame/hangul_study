@@ -2,6 +2,13 @@
 
 Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.4/HangulStudy.ipa`, archive tại `build/HangulStudy-1.4.xcarchive` (không nằm trong git, chưa upload). IPA 1.3 (build 5) vẫn ở `build/ipa/`.
 
+## Chưa phát hành (dự kiến 1.5) — Chụp ảnh tra bài
+
+- Nút máy ảnh ở tab Từ vựng: chụp hoặc chọn ảnh, đọc chữ Hàn trên máy, chạm vào câu để xem bản dịch (iOS 18+), từ vựng và ngữ pháp trong giáo trình. Không tự giải bài.
+- Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 965/986.
+- Quyền mới: camera (`NSCameraUsageDescription`). Ảnh không được lưu hay gửi đi, App Privacy giữ nguyên.
+- Trước khi nộp: tăng version/build ở cả ba target; thử camera, ảnh trang sách thật và bản dịch trên iPhone.
+
 ## 1.4 (build 6) — Luyện tập hằng ngày
 
 > Nếu 1.3 chưa lên App Store, nối thêm phần "What's New" của 1.3 bên dưới vào bản này.
