@@ -1,21 +1,8 @@
 # Release notes — HangulStudy
 
-Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.4/HangulStudy.ipa`, archive tại `build/HangulStudy-1.4.xcarchive` (không nằm trong git, chưa upload). IPA 1.3 (build 5) vẫn ở `build/ipa/`.
+Bản đang chuẩn bị: **1.4 (build 7)**, thay cho build 6 (chưa có tra câu, xếp câu, thống kê). IPA tại `build/ipa-1.4-7/HangulStudy.ipa`, archive tại `build/HangulStudy-1.4-7.xcarchive` (không nằm trong git, chưa upload).
 
-## Chưa phát hành (dự kiến 1.5) — Tra câu, xếp câu, thống kê
-
-- Xếp câu (Từ vựng ▸ Luyện): xếp các từ của câu ví dụ theo nghĩa. Khác câu mẫu thì báo "khác", không báo "sai", vì trật tự từ tiếng Hàn linh hoạt.
-- Thống kê (chạm thanh tiến độ ở tab Học): chuỗi ngày, tỉ lệ đúng, số câu 14 ngày qua, mục hay sai. Số câu mỗi ngày chỉ được ghi từ bản này trở đi.
-- Bộ lọc "Hay sai" cho từ vựng, dùng được với danh sách, thẻ, quiz và mục Luyện.
-- Tra câu: ngoài ảnh, có thể gõ/dán hoặc tra từ lịch sử dịch; thêm từ tra được vào lịch ôn.
-- Sửa câu ví dụ của từ 구 ("구 시" sai, giờ đọc bằng số thuần Hàn).
-
-- Nút máy ảnh ở tab Từ vựng: chụp hoặc chọn ảnh, đọc chữ Hàn trên máy, chạm vào câu để xem bản dịch (iOS 18+), từ vựng và ngữ pháp trong giáo trình. Không tự giải bài.
-- Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 964/986.
-- Quyền mới: camera (`NSCameraUsageDescription`). Ảnh không được lưu hay gửi đi, App Privacy giữ nguyên.
-- Trước khi nộp: tăng version/build ở cả ba target; thử camera, ảnh trang sách thật và bản dịch trên iPhone.
-
-## 1.4 (build 6) — Luyện tập hằng ngày
+## 1.4 (build 7) — Luyện tập hằng ngày
 
 > Nếu 1.3 chưa lên App Store, nối thêm phần "What's New" của 1.3 bên dưới vào bản này.
 
@@ -29,6 +16,9 @@ Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.
 • Nghe chép chính tả: nghe từ hoặc câu rồi gõ lại bằng tiếng Hàn.
 • Nghe rảnh tay: phát lần lượt từ, nghĩa và câu ví dụ, kể cả khi khoá màn hình.
 • Widget "Từ vựng mỗi ngày" cho màn hình chính và màn hình khoá.
+• Tra câu: chụp trang sách, dán hoặc gõ câu tiếng Hàn để xem bản dịch, từ vựng và ngữ pháp.
+• Xếp câu: xếp các từ thành câu đúng nghĩa.
+• Thống kê học tập và bộ lọc "Hay sai".
 • Ghi âm & dịch: ghi đoạn dài ổn định hơn, không mất chữ cuối, có lịch sử để xem lại.
 ```
 
@@ -40,6 +30,9 @@ Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.
 • Dictation: listen to a word or sentence and type it in Korean.
 • Hands-free listening: plays each word, its meaning and an example, even with the screen locked.
 • Word of the day widget for the Home Screen and Lock Screen.
+• Look up: photograph a page, paste or type Korean to see its translation, words and grammar.
+• Build sentences: arrange the words to match the meaning.
+• Study statistics and an "Often missed" filter.
 • Record & translate: more reliable long recordings, no more lost last words, and a history to look back on.
 ```
 
@@ -56,12 +49,22 @@ Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.
 - Tab Từ vựng có thêm mục "Luyện": nói theo câu, nghe chép, nghe rảnh tay, đều theo bộ lọc bài đang chọn. Câu có chữ số không dùng cho nói và chép.
 - Điểm nói theo câu dựa trên chữ máy nghe được, không đo ngữ điệu.
 
+**Tra câu, xếp câu, thống kê**
+- Xếp câu (Từ vựng ▸ Luyện): xếp các từ của câu ví dụ theo nghĩa. Khác câu mẫu thì báo "khác", không báo "sai", vì trật tự từ tiếng Hàn linh hoạt.
+- Thống kê (chạm thanh tiến độ ở tab Học): chuỗi ngày, tỉ lệ đúng, số câu 14 ngày qua, mục hay sai. Số câu mỗi ngày chỉ được ghi từ bản này trở đi.
+- Bộ lọc "Hay sai" cho từ vựng, dùng được với danh sách, thẻ, quiz và mục Luyện.
+- Tra câu: ngoài ảnh, có thể gõ/dán hoặc tra từ lịch sử dịch; thêm từ tra được vào lịch ôn.
+- Sửa câu ví dụ của từ 구 ("구 시" sai, giờ đọc bằng số thuần Hàn).
+- Nút máy ảnh ở tab Từ vựng: chụp hoặc chọn ảnh, đọc chữ Hàn trên máy, chạm vào câu để xem bản dịch (iOS 18+), từ vựng và ngữ pháp trong giáo trình. Không tự giải bài.
+- Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 964/986.
+
 **Khác**
 - Target mới `HangulStudyWidget` (`com.koreastudy.HangulStudy.Widget`). Nội dung widget chỉ có tiếng Việt.
 - Mục Giới thiệu trong Cài đặt hiện đúng số phiên bản (trước đây luôn là 1.0).
 
 ### Ảnh hưởng quyền riêng tư & quyền truy cập
 - **Thông báo:** quyền mới, chỉ hỏi khi người dùng bật nhắc học. Thông báo cục bộ, không có máy chủ.
+- **Camera** (`NSCameraUsageDescription`): quyền mới, chỉ dùng khi chụp ảnh tra câu. Ảnh không được lưu hay gửi đi. Chọn ảnh từ thư viện không cần xin quyền.
 - **Âm thanh nền** (`UIBackgroundModes: audio`): dùng cho "Nghe rảnh tay".
 - Nhận diện giọng nói nay **luôn** chạy trên máy. Trước đây máy không hỗ trợ tiếng Hàn tại chỗ có thể gửi giọng nói lên máy chủ Apple; giờ các máy đó không chấm được phát âm.
 - Mô tả quyền micro và nhận diện giọng nói có nhắc thêm phần dịch.
@@ -71,15 +74,18 @@ Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.
 ### Ghi chú gửi App Review (nối thêm vào Notes hiện có)
 ```
 Version 1.4 adds the audio background mode. It is used by Hands-free listening (Words tab > Practice > Hands-free listening), which reads vocabulary aloud continuously with the screen locked and supports Lock Screen controls. To test: open that screen, tap Play, then lock the device.
+The camera is used only in Look up (camera button in the Words tab) to read Korean text from a page; text recognition runs on device and photos are never stored or sent.
 Notifications are local only and requested only when the user turns on Daily reminder in Settings. Speech recognition always runs on device; audio is never stored or sent. A Home Screen / Lock Screen widget shows a word of the day. No account is needed. iOS may download Korean speech and translation language packs from Apple.
 ```
 
 ### Trạng thái kiểm thử
-- 114 unit test pass. Archive Release và export IPA thành công; chữ ký app và widget hợp lệ, cùng 1.4 (6).
+- 126 unit test pass. Archive Release và export IPA thành công; chữ ký app và widget hợp lệ, cùng 1.4 (7).
 - SpeechAnalyzer: thử trên macOS với giọng đọc tổng hợp 25 giây, có 12 giây im lặng và một lần đổi định dạng âm thanh, ra đủ chữ.
 - Nghe rảnh tay: trên simulator tự chuyển sang từ kế tiếp. Đã xem ảnh chụp các màn mới, trừ lịch sử dịch.
 - **Chưa thử trên iPhone thật**, cần làm trước khi nộp:
   - [ ] Ghi âm & dịch: đoạn dài có khoảng nghỉ, cắm/rút tai nghe, cuộc gọi đến; xem và xoá trong lịch sử
+  - [ ] Tra câu: chụp trang sách thật, chọn ảnh từ thư viện, bản dịch sau khi tải gói ngôn ngữ
+  - [ ] Xếp câu, thống kê, bộ lọc "Hay sai"
   - [ ] Nói theo câu với mic thật
   - [ ] Nghe rảnh tay khi khoá màn hình, nút điều khiển ở màn hình khoá
   - [ ] Thông báo nhắc đến đúng giờ
@@ -96,14 +102,14 @@ Notifications are local only and requested only when the user turns on Daily rem
 3. Build lại khi cần (`-allowProvisioningUpdates` để Xcode tự lấy profile cho widget):
    ```
    xcodebuild -project HangulStudy.xcodeproj -scheme HangulStudy -destination 'generic/platform=iOS' \
-     -configuration Release -archivePath build/HangulStudy-1.4.xcarchive archive
+     -configuration Release -archivePath build/HangulStudy-1.4-7.xcarchive archive
    ```
 4. Upload:
    ```
-   xcodebuild -exportArchive -allowProvisioningUpdates -archivePath build/HangulStudy-1.4.xcarchive \
+   xcodebuild -exportArchive -allowProvisioningUpdates -archivePath build/HangulStudy-1.4-7.xcarchive \
      -exportPath build/upload-1.4 -exportOptionsPlist build/ExportOptionsUpload.plist
    ```
-5. App Store Connect: tạo version 1.4 → dán "What's New" → chờ build 6 xử lý xong rồi Add Build → nối ghi chú App Review → Add for Review → Submit.
+5. App Store Connect: tạo version 1.4 → dán "What's New" → chờ build 7 xử lý xong rồi Add Build → nối ghi chú App Review → Add for Review → Submit.
 
 ## 1.3 (build 5) — Giáo trình Seoul + dịch bằng giọng nói
 
@@ -205,4 +211,4 @@ Lấy từ lịch sử git (commit "Bump version").
 | 1.1 | 2 | Chấm điểm chữ viết tay, quy tắc phát âm, số đếm, chế độ quiz gõ đáp án |
 | 1.2 | 3 | Mẹo phát âm và chấm điểm phát âm (nhận dạng giọng nói trên thiết bị) |
 | 1.3 | 4–5 | Dịch bằng giọng nói (giữ để ghi âm, Hàn → ngôn ngữ của app); build 5 thêm giáo trình Seoul: 986 từ theo bài, flashcard, ôn theo lịch, quiz từ vựng, ngữ pháp gọn hơn, nâng cấp giao diện *(đang chuẩn bị)* |
-| 1.4 | 6 | Ôn tập hôm nay, chuỗi ngày và nhắc học, nói theo câu, nghe chép, nghe rảnh tay, lịch sử dịch, widget; ghi âm đoạn dài ổn định hơn *(đang chuẩn bị)* |
+| 1.4 | 6–7 | Ôn tập hôm nay, chuỗi ngày và nhắc học, nói theo câu, nghe chép, nghe rảnh tay, lịch sử dịch, widget; build 7 thêm tra câu bằng ảnh, xếp câu, thống kê; ghi âm đoạn dài ổn định hơn *(đang chuẩn bị)* |
