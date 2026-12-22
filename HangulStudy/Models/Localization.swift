@@ -300,5 +300,9 @@ enum L {
     static let photoNoText = Bilingual(vi: "Không tìm thấy chữ Hàn trong ảnh. Thử chụp gần và rõ hơn.", en: "No Korean text found. Try a closer, clearer photo.")
     static let photoWholePage = Bilingual(vi: "Cả trang", en: "Whole page")
     static let photoNoMatch = Bilingual(vi: "Không có từ nào trong giáo trình khớp với câu này.", en: "No course words match this sentence.")
+    static let photoMeaningNote = Bilingual(
+        vi: "Nghĩa lấy theo giáo trình, trong câu có thể khác (눈: mắt / tuyết). Đối chiếu với bản dịch.",
+        en: "Meanings come from the course and may differ in context (눈: eye / snow). Check against the translation."
+    )
     static let photoTranslationNeedsUpdate = Bilingual(vi: "Bản dịch cần iOS 18 trở lên.", en: "Translation needs iOS 18 or later.")
 }

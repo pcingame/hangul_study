@@ -101,7 +101,7 @@ struct TextLookupView: View {
             }
 
             if let result {
-                Section(L.studyVocabulary(language)) {
+                Section {
                     if result.words.isEmpty { Text(L.photoNoMatch(language)).foregroundStyle(.secondary) }
                     ForEach(result.words) { word in
                         Button { SpeechService.shared.speak(word.word) } label: {
@@ -112,6 +112,10 @@ struct TextLookupView: View {
                         }
                         .buttonStyle(.plain)
                     }
+                } header: {
+                    Text(L.studyVocabulary(language))
+                } footer: {
+                    if !result.words.isEmpty { Text(L.photoMeaningNote(language)) }
                 }
                 if !result.grammar.isEmpty {
                     Section(L.studyGrammar(language)) {

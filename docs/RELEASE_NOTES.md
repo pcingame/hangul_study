@@ -5,7 +5,7 @@ Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.
 ## Chưa phát hành (dự kiến 1.5) — Chụp ảnh tra bài
 
 - Nút máy ảnh ở tab Từ vựng: chụp hoặc chọn ảnh, đọc chữ Hàn trên máy, chạm vào câu để xem bản dịch (iOS 18+), từ vựng và ngữ pháp trong giáo trình. Không tự giải bài.
-- Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 965/986.
+- Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 964/986.
 - Quyền mới: camera (`NSCameraUsageDescription`). Ảnh không được lưu hay gửi đi, App Privacy giữ nguyên.
 - Trước khi nộp: tăng version/build ở cả ba target; thử camera, ảnh trang sách thật và bản dịch trên iPhone.
 

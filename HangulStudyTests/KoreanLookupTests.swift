@@ -19,6 +19,19 @@ struct KoreanLookupTests {
         #expect(words("Hello 123").isEmpty)
     }
 
+    @Test func singleSyllableDigitsNeedANumberNearby() {
+        #expect(words("이 사진은") == ["사진"])
+        #expect(!words("일이 많아서").contains("일"))
+        #expect(words("이 층에").contains("이"))
+        #expect(words("오 월").contains("오"))
+    }
+
+    @Test func conjunctionsAreNotMistakenForGrammar() {
+        #expect(!grammar("그래서 우리는").contains(32) && !grammar("혼자서 먹어요").contains(32))
+        #expect(!grammar("가려고 해요").contains(16))
+        #expect(grammar("바빠서 못 가요").contains(32) && grammar("먹고 가요").contains(16))
+    }
+
     @Test func prefersPhrases() {
         #expect(words("목이 아파요") == ["목이 아프다"])
     }

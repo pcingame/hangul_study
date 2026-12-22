@@ -23,7 +23,8 @@ enum KoreanLookup {
             var step = 1
             for length in self.index.keys.sorted(by: >) where index + length <= tokens.count {
                 let window = Array(tokens[index..<(index + length)])
-                let found = matches(window, in: self.index[length]?[indexKey(tokens[index + length - 1])] ?? [])
+                var found = matches(window, in: self.index[length]?[indexKey(tokens[index + length - 1])] ?? [])
+                if length == 1, !isNearNumber(index, in: tokens) { found.removeAll { digits.contains($0.0.word) } }
                 guard !found.isEmpty else { continue }
                 for (vocab, ending) in found {
                     if !words.contains(where: { $0.id == vocab.id }) { words.append(vocab) }
@@ -38,6 +39,23 @@ enum KoreanLookup {
         for (id, pattern) in grammarPatterns where matches(pattern, sentence) { grammarIDs.insert(id) }
         // Điểm ngữ pháp học sau thường cụ thể hơn, nên xếp trước các trợ từ cơ bản.
         return Result(words: words, grammar: StudyContent.grammar.filter { grammarIDs.contains($0.id) }.sorted { $0.id > $1.id })
+    }
+
+    // MARK: Số một âm tiết
+
+    /// 이, 일, 사, 오… thường không phải là số (이 사진 = ảnh này, 일이 많다 = nhiều việc), nên chỉ
+    /// coi là số khi đứng cạnh một số khác hoặc đơn vị đếm.
+    private static let digits: Set<String> = ["일", "이", "삼", "사", "오", "육", "칠", "팔", "구"]
+    private static let numberContext = Set((digits + ["십", "백", "천", "만", "영", "공", "월", "분", "초", "년", "원", "층", "번", "호", "과", "인분", "개월", "주일", "학년"]).map(nfd))
+
+    private static func isNearNumber(_ position: Int, in tokens: [String]) -> Bool {
+        func isNumeric(_ index: Int) -> Bool {
+            guard tokens.indices.contains(index) else { return false }
+            let token = tokens[index]
+            return numberContext.contains(token) || token.unicodeScalars.contains { ("0"..."9").contains($0) }
+                || numberContext.contains { unit in suffix(of: token, after: unit).map { !$0.isEmpty && matches(nounEnding, $0) } ?? false }
+        }
+        return isNumeric(position - 1) || isNumeric(position + 1)
     }
 
     // MARK: Từ vựng
@@ -177,9 +195,9 @@ enum KoreanLookup {
     static let grammarPatterns: [Int: NSRegularExpression] = [
         9: "(?<!\(ss)ᄋ)\(aeoVowel)요", 10: "(?<!이)\(b)니(다|까)|습니(다|까)", 11: "(^|\\s)안 ", 12: "고 싶",
         13: "(?<!주)(?<!마)(?<!안녕하)세요", 14: "(?<!이)(?<!게)\(ss)(어|습|다|는데|지)", 15: "\(l) (거(예|에)|겁)",
-        16: "(?<!그리)고 (?!싶|있)", 23: "(이|가) 아니(에|예)", 24: "(이|가) (있|없)", 25: "지 않", 26: "(^|\\s)못 |지 못",
+        16: "(?<!그리)(?<!려)고 (?!싶|있)", 23: "(이|가) 아니(에|예)", 24: "(이|가) (있|없)", 25: "지 않", 26: "(^|\\s)못 |지 못",
         27: "\(b)시다", 28: "\(l)까요", 29: "\(l) 수 (있|없)", 30: "지 (마|말)", 31: "(?<!하나)\(aeoVowel) 주(세|시|실)",
-        32: "\(aeoVowel)서(\\s|,|$)", 33: "니까(\\s|,|요|$)(?!\\?)", 34: "지만", 35: "면(\\s|,|$)", 36: "러 (\\S+ )?(가|오|와|왔|갔|갈|올)",
+        32: "\(aeoVowel)(?<!그래)(?<!혼자)서(\\s|,|$)", 33: "니까(\\s|,|요|$)(?!\\?)", 34: "지만", 35: "면(\\s|,|$)", 36: "러 (\\S+ )?(가|오|와|왔|갔|갈|올)",
         37: "고 (있|계)", 38: "\(aeoVowel) (보(세|\(l)|고|니|았)|봐|봤)", 39: "야 (해|하|돼|되|했|됐)", 40: "\(aeoVowel)도 (돼|되|괜찮)",
         41: "면 안 (돼|되)", 42: "\(l)게요", 44: "기 전에|\(n) 후에", 45: "\(l) 때", 54: "(이|가) 아닙니", 70: "네요"
     ].mapValues(regex)
