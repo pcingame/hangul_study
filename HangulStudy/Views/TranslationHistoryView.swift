@@ -15,6 +15,8 @@ struct TranslationHistoryView: View {
                     if !record.translated.isEmpty {
                         Text(record.translated).font(.callout).foregroundStyle(.secondary)
                     }
+                    NavigationLink(L.lookupButton(language)) { TextLookupView(language: language, text: record.korean) }
+                        .font(.footnote)
                     HStack(spacing: 20) {
                         Button { SpeechService.shared.speak(record.korean) } label: {
                             Label(L.listen(language), systemImage: "speaker.wave.2")

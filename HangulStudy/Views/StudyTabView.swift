@@ -38,12 +38,22 @@ struct StudyTabView: View {
 
     /// Giá trị đặc biệt của bộ lọc bài: các từ đã ôn và tới hạn ôn lại.
     private static let dueTag = "__due__"
+    /// Các từ từng làm sai và chưa thuộc.
+    private static let weakTag = "__weak__"
 
+    private var weakWords: [Vocab] {
+        let weak = Set(vocabStore.hardestKeys)
+        return StudyContent.vocabulary.filter { weak.contains($0.word) }
+    }
     private var dueWords: [Vocab] { StudyContent.vocabulary.filter { vocabStore.isReviewDue(key: $0.word) } }
 
     /// Từ vựng theo bộ lọc hiện tại, dùng chung cho danh sách, thẻ và quiz.
     private var vocabWords: [Vocab] {
-        lesson == Self.dueTag ? dueWords : StudyContent.words(unit: unit, lesson: lesson)
+        switch lesson {
+        case Self.dueTag: return dueWords
+        case Self.weakTag: return weakWords
+        default: return StudyContent.words(unit: unit, lesson: lesson)
+        }
     }
 
     private var vocabKey: String { "\(unit ?? 0)|\(lesson ?? "")" }
@@ -58,7 +68,7 @@ struct StudyTabView: View {
 
     /// Tên bộ lọc đang áp dụng, hiện ngay dưới thanh chọn chế độ.
     private var activeFilterName: String {
-        if isVocab, let lesson { return lesson == Self.dueTag ? L.studyDue(language) : lesson }
+        if isVocab, let lesson { return lesson == Self.dueTag ? L.studyDue(language) : lesson == Self.weakTag ? L.studyWeak(language) : lesson }
         if let unit { return "\(L.studyUnit(language)) \(unit)" }
         return L.studyAllUnits(language)
     }
@@ -85,7 +95,7 @@ struct StudyTabView: View {
                 switch section {
                 case .vocabulary:
                     VocabularyListView(language: language, words: vocabWords,
-                                       grouped: lesson != nil && lesson != Self.dueTag)
+                                       grouped: lesson != nil && lesson != Self.dueTag && lesson != Self.weakTag)
                 case .flashcards:
                     FlashcardView(language: language, words: vocabWords, reloadKey: vocabKey)
                 case .vocabQuiz:
@@ -114,6 +124,9 @@ struct StudyTabView: View {
                                 Text(L.studyAllUnits(language)).tag(String?.none)
                                 if !dueWords.isEmpty || lesson == Self.dueTag {
                                     Text("\(L.studyDue(language)) (\(dueWords.count))").tag(String?.some(Self.dueTag))
+                                }
+                                if !weakWords.isEmpty || lesson == Self.weakTag {
+                                    Text("\(L.studyWeak(language)) (\(weakWords.count))").tag(String?.some(Self.weakTag))
                                 }
                                 ForEach(StudyContent.lessons, id: \.title) { Text(lessonLabel($0)).tag(String?.some($0.title)) }
                             }

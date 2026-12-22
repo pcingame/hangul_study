@@ -44,6 +44,43 @@ struct DailyPracticeTests {
                 == StudyContent.vocabulary.prefix(10).map(\.word))
     }
 
+    @Test func activityCountsAnswersPerDay() {
+        let store = defaults()
+        let progress = ProgressStore(defaults: store)
+        progress.record(key: "물", correct: true)
+        progress.record(key: "물", correct: false)
+        let recent = StudyStreak.recentActivity(days: 14, store)
+        #expect(recent.count == 14 && recent.last?.count == 2)
+        #expect(recent.dropLast().allSatisfy { $0.count == 0 })
+    }
+
+    @Test func hardestListsMissedItemsWorstFirst() {
+        let progress = ProgressStore(defaults: defaults())
+        progress.record(key: "a", correct: true)
+        progress.record(key: "b", correct: false)
+        for _ in 0..<3 { progress.record(key: "c", correct: false) }
+        #expect(progress.hardestKeys == ["c", "b"])
+        for _ in 0..<4 { progress.record(key: "c", correct: true) } // đã thuộc thì không còn trong danh sách
+        #expect(progress.hardestKeys == ["b"])
+    }
+
+    @Test func addToReviewMakesDueWithoutCountingAsWrong() {
+        let progress = ProgressStore(defaults: defaults())
+        progress.record(key: "물", correct: true)
+        progress.addToReview(key: "물")
+        progress.addToReview(key: "책")
+        #expect(progress.isReviewDue(key: "물") && progress.isReviewDue(key: "책"))
+        #expect(progress.entries["물"]?.box == 1 && progress.hardestKeys.isEmpty)
+    }
+
+    @Test func sentencePiecesAreShufflableAndUnpunctuated() {
+        let usable = SentenceBuilderView.usable(StudyContent.vocabulary)
+        #expect(usable.count > 500)
+        for word in usable {
+            #expect(word.sentencePieces.allSatisfy { !$0.hasSuffix(".") && !$0.hasSuffix("?") })
+        }
+    }
+
     @Test func missedOffsetsPointAtWrongSyllables() {
         #expect(PronunciationScorer.missedOffsets(recognized: "저는 학생이에요", expected: "저는 학생이에요.").isEmpty)
         #expect(PronunciationScorer.missedOffsets(recognized: "저는 학교이에요", expected: "저는 학생이에요.") == [4])

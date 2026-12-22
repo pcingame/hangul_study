@@ -12,6 +12,7 @@ struct PhotoLookupView: View {
     @State private var isReading = false
     @State private var showCamera = false
     @State private var picked: PhotosPickerItem?
+    @State private var typed = ""
 
     var body: some View {
         List {
@@ -28,6 +29,12 @@ struct PhotoLookupView: View {
                 Text(L.photoPrivacy(language))
             }
             .disabled(isReading)
+
+            Section {
+                TextField(L.lookupPlaceholder(language), text: $typed, axis: .vertical).lineLimit(1...5)
+                NavigationLink(L.lookupButton(language)) { TextLookupView(language: language, text: typed) }
+                    .disabled(!TextScanner.containsHangul(typed))
+            }
 
             if isReading {
                 ProgressView().frame(maxWidth: .infinity)
@@ -84,6 +91,7 @@ struct TextLookupView: View {
     let text: String
 
     @State private var result: KoreanLookup.Result?
+    @State private var added = false
 
     var body: some View {
         List {
@@ -111,6 +119,15 @@ struct TextLookupView: View {
                             }
                         }
                         .buttonStyle(.plain)
+                    }
+                    if !result.words.isEmpty {
+                        Button {
+                            result.words.forEach { ProgressStore.vocab.addToReview(key: $0.word) }
+                            added = true
+                        } label: {
+                            Label(added ? L.lookupAdded(language) : L.lookupAdd(language), systemImage: added ? "checkmark" : "plus.circle")
+                        }
+                        .disabled(added)
                     }
                 } header: {
                     Text(L.studyVocabulary(language))

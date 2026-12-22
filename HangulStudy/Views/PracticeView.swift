@@ -18,6 +18,9 @@ struct PracticeMenuView: View {
             NavigationLink { DictationView(language: language, words: sentences) } label: {
                 row(L.dictationTitle, L.dictationSubtitle, "keyboard")
             }
+            NavigationLink { SentenceBuilderView(language: language, words: words) } label: {
+                row(L.builderTitle, L.builderSubtitle, "square.stack.3d.down.right")
+            }
             NavigationLink { HandsFreeView(language: language, words: words) } label: {
                 row(L.handsFreeTitle, L.handsFreeSubtitle, "headphones")
             }

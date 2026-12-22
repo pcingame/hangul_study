@@ -77,6 +77,20 @@ final class ProgressStore: ObservableObject {
         }
     }
 
+    /// Các mục từng sai và chưa thuộc, sai nhiều nhất trước.
+    var hardestKeys: [String] {
+        entries.filter { $0.value.wrong > 0 && !$0.value.isLearned }
+            .sorted { ($1.value.wrong, $0.key) < ($0.value.wrong, $1.key) }.map(\.key)
+    }
+
+    /// Đưa vào lịch ôn, tới hạn ngay. Mục đã có lịch thì chỉ kéo hạn về bây giờ, không tính là sai.
+    func addToReview(key: String) {
+        var entry = entries[key] ?? LetterProgress()
+        entry.nextReview = Date()
+        entries[key] = entry
+        save()
+    }
+
     var learnedCount: Int {
         entries.values.filter(\.isLearned).count
     }

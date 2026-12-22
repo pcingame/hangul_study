@@ -292,8 +292,8 @@ enum L {
     static let historyEmpty = Bilingual(vi: "Chưa có bản ghi nào", en: "No recordings yet")
 
     // Chụp ảnh tra bài
-    static let photoTitle = Bilingual(vi: "Chụp ảnh tra bài", en: "Look up from photo")
-    static let photoIntro = Bilingual(vi: "Chụp trang sách hoặc đề bài, rồi chạm vào câu để xem bản dịch, từ vựng và ngữ pháp.", en: "Take a photo of a page or exercise, then tap a sentence to see its translation, words and grammar.")
+    static let photoTitle = Bilingual(vi: "Tra câu", en: "Look up")
+    static let photoIntro = Bilingual(vi: "Chụp trang sách, đề bài hoặc gõ câu, rồi chạm vào câu để xem bản dịch, từ vựng và ngữ pháp.", en: "Take a photo of a page or type a sentence, then tap a sentence to see its translation, words and grammar.")
     static let photoScan = Bilingual(vi: "Chụp ảnh", en: "Take photo")
     static let photoPick = Bilingual(vi: "Chọn từ thư viện", en: "Choose from library")
     static let photoPrivacy = Bilingual(vi: "Ảnh được xử lý ngay trên máy và không được lưu lại. Chữ in rõ nhận tốt hơn chữ viết tay.", en: "Photos are processed on your device and not saved. Clear print works better than handwriting.")
@@ -305,4 +305,23 @@ enum L {
         en: "Meanings come from the course and may differ in context (눈: eye / snow). Check against the translation."
     )
     static let photoTranslationNeedsUpdate = Bilingual(vi: "Bản dịch cần iOS 18 trở lên.", en: "Translation needs iOS 18 or later.")
+
+    // Xếp câu, thống kê, tra câu
+    static let builderTitle = Bilingual(vi: "Xếp câu", en: "Build sentences")
+    static let builderSubtitle = Bilingual(vi: "Xếp các từ thành câu đúng nghĩa", en: "Arrange the words to match the meaning")
+    static let builderDifferent = Bilingual(vi: "Khác câu mẫu", en: "Different from the sample")
+    static let builderOrderNote = Bilingual(vi: "Tiếng Hàn có thể đổi trật tự một số từ, nên câu của bạn chưa chắc đã sai.", en: "Korean word order is flexible, so your sentence may still be fine.")
+    static let studyWeak = Bilingual(vi: "Hay sai", en: "Often missed")
+    static let statsTitle = Bilingual(vi: "Thống kê", en: "Statistics")
+    static let statsWordsLearned = Bilingual(vi: "Từ đã thuộc", en: "Words learned")
+    static let statsAccuracy = Bilingual(vi: "Tỉ lệ đúng", en: "Accuracy")
+    static let statsChart = Bilingual(vi: "Số câu đã làm, 14 ngày qua", en: "Answers in the last 14 days")
+    static let statsDay = Bilingual(vi: "Ngày", en: "Day")
+    static let statsAnswers = Bilingual(vi: "Số câu", en: "Answers")
+    static let statsWrong = Bilingual(vi: "Sai", en: "Missed")
+    static let statsNoWeak = Bilingual(vi: "Chưa có mục nào hay sai", en: "Nothing missed yet")
+    static let lookupPlaceholder = Bilingual(vi: "Gõ hoặc dán câu tiếng Hàn", en: "Type or paste Korean")
+    static let lookupButton = Bilingual(vi: "Tra câu này", en: "Look this up")
+    static let lookupAdd = Bilingual(vi: "Thêm các từ này vào lịch ôn", en: "Add these words to review")
+    static let lookupAdded = Bilingual(vi: "Đã thêm vào lịch ôn", en: "Added to review")
 }

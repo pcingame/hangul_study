@@ -2,7 +2,13 @@
 
 Bản đang chuẩn bị: **1.4 (build 6)**. IPA đã export tại `build/ipa-1.4/HangulStudy.ipa`, archive tại `build/HangulStudy-1.4.xcarchive` (không nằm trong git, chưa upload). IPA 1.3 (build 5) vẫn ở `build/ipa/`.
 
-## Chưa phát hành (dự kiến 1.5) — Chụp ảnh tra bài
+## Chưa phát hành (dự kiến 1.5) — Tra câu, xếp câu, thống kê
+
+- Xếp câu (Từ vựng ▸ Luyện): xếp các từ của câu ví dụ theo nghĩa. Khác câu mẫu thì báo "khác", không báo "sai", vì trật tự từ tiếng Hàn linh hoạt.
+- Thống kê (chạm thanh tiến độ ở tab Học): chuỗi ngày, tỉ lệ đúng, số câu 14 ngày qua, mục hay sai. Số câu mỗi ngày chỉ được ghi từ bản này trở đi.
+- Bộ lọc "Hay sai" cho từ vựng, dùng được với danh sách, thẻ, quiz và mục Luyện.
+- Tra câu: ngoài ảnh, có thể gõ/dán hoặc tra từ lịch sử dịch; thêm từ tra được vào lịch ôn.
+- Sửa câu ví dụ của từ 구 ("구 시" sai, giờ đọc bằng số thuần Hàn).
 
 - Nút máy ảnh ở tab Từ vựng: chụp hoặc chọn ảnh, đọc chữ Hàn trên máy, chạm vào câu để xem bản dịch (iOS 18+), từ vựng và ngữ pháp trong giáo trình. Không tự giải bài.
 - Tra được từ đã chia và có trợ từ; tự kiểm trên câu ví dụ của giáo trình: 964/986.

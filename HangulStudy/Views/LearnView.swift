@@ -127,7 +127,7 @@ struct LearnView: View {
     private var progressHeader: some View {
         let total = HangulData.all.count
         let learned = progress.learnedCount
-        return VStack(alignment: .leading, spacing: 6) {
+        return NavigationLink { StatsView(language: language) } label: { VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(L.lettersLearned(language))
                     .font(.subheadline.weight(.medium))
@@ -136,9 +136,11 @@ struct LearnView: View {
                     .font(.subheadline)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
+                Image(systemName: "chart.bar.xaxis").foregroundStyle(.tint).accessibilityLabel(L.statsTitle(language))
             }
             ProgressView(value: Double(learned), total: Double(max(total, 1)))
-        }
+        } }
+        .buttonStyle(.plain)
         .padding(.horizontal)
     }
 }

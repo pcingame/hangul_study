@@ -23,6 +23,34 @@ enum StudyStreak {
         let last = defaults.object(forKey: lastDayKey) as? Date
         defaults.set(advanced(count: defaults.integer(forKey: countKey), last: last), forKey: countKey)
         defaults.set(Date(), forKey: lastDayKey)
+        logActivity(defaults)
+    }
+
+    // MARK: Số câu đã làm mỗi ngày
+
+    private static let activityKey = "dailyActivity"
+    private static let keptDays = 60
+
+    /// Khóa là số ngày tính từ mốc tham chiếu theo lịch của máy, để bỏ ngày cũ chỉ cần so số.
+    private static func dayNumber(_ date: Date, _ calendar: Calendar = .current) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0)),
+                                to: calendar.startOfDay(for: date)).day ?? 0
+    }
+
+    private static func logActivity(_ defaults: UserDefaults) {
+        let today = dayNumber(Date())
+        var log = defaults.dictionary(forKey: activityKey) as? [String: Int] ?? [:]
+        log["\(today)", default: 0] += 1
+        defaults.set(log.filter { (Int($0.key) ?? 0) > today - keptDays }, forKey: activityKey)
+    }
+
+    /// Số câu của `days` ngày gần nhất, cũ trước, ngày không học là 0.
+    static func recentActivity(days: Int, _ defaults: UserDefaults = .standard) -> [(day: Date, count: Int)] {
+        let log = defaults.dictionary(forKey: activityKey) as? [String: Int] ?? [:]
+        let today = Calendar.current.startOfDay(for: Date())
+        return (0..<days).reversed().compactMap { offset in
+            Calendar.current.date(byAdding: .day, value: -offset, to: today).map { ($0, log["\(dayNumber($0))"] ?? 0) }
+        }
     }
 
     static func current(_ defaults: UserDefaults = .standard) -> Int {
